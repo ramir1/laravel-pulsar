@@ -1,5 +1,7 @@
 # laravel-pulsar
 
+[![tests](https://github.com/ramir1/laravel-pulsar/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ramir1/laravel-pulsar/actions/workflows/tests.yml)
+
 Эндпоинт статуса для мониторинга **Пульсар** (контракт JSON v0.1).
 Приложение само проводит проверки и записывает результаты в хранилище Пульсара (кеш Laravel),
 пакет отдаёт их Пульсару по запросу `GET /pulsar/v0.1/status`.

@@ -1,5 +1,7 @@
 # laravel-pulsar
 
+[![tests](https://github.com/ramir1/laravel-pulsar/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ramir1/laravel-pulsar/actions/workflows/tests.yml)
+
 Status endpoint for the **Pulsar** monitoring service (JSON contract v0.1).
 Your application runs its own checks and writes the results into the Pulsar storage (Laravel cache);
 the package serves them to Pulsar at `GET /pulsar/v0.1/status`.
