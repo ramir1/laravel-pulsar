@@ -10,12 +10,16 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Checks `Authorization: Bearer <token>` against config('pulsar.token').
- * An empty configured token denies every request.
+ * An empty configured token denies every request; a disabled package answers 404.
  */
 class VerifyPulsarToken
 {
     public function handle(Request $request, Closure $next): Response
     {
+        if (! config('pulsar.enabled', true)) {
+            abort(404);
+        }
+
         $expected = config('pulsar.token');
         $given = $request->bearerToken();
 

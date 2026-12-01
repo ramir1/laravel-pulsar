@@ -34,6 +34,7 @@ PULSAR_TOKEN=long-random-token
 
 | Ключ | По умолчанию | Описание |
 |---|---|---|
+| `enabled` | `env('PULSAR_ENABLED', true)` | общий выключатель, см. ниже |
 | `token` | `env('PULSAR_TOKEN')` | Bearer-токен, который присылает Пульсар |
 | `route.enabled` | `true` | регистрировать эндпоинт |
 | `route.path` | `env('PULSAR_PATH', 'pulsar/v0.1/status')` | путь эндпоинта |
@@ -42,6 +43,10 @@ PULSAR_TOKEN=long-random-token
 | `cache.key` | `pulsar:payload` | ключ кеша |
 | `cache.ttl` | `null` | время жизни в секундах, null — бессрочно |
 | `title` | `env('PULSAR_TITLE', env('APP_NAME'))` | `meta.title` по умолчанию |
+
+При `PULSAR_ENABLED=false` эндпоинт не регистрируется (404), записи через фасад игнорируются,
+а `payload()` отдаёт заглушку «No data collected yet». Валидация блоков при этом работает,
+так что неверный ввод бросает исключение в любом окружении.
 
 Для нескольких серверов используйте общий store (redis, database) — иначе каждый сервер видит только свои данные.
 

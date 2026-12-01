@@ -209,6 +209,10 @@ class Pulsar
 
     public function flush(): static
     {
+        if (! $this->enabled()) {
+            return $this;
+        }
+
         $this->store()->forget($this->key());
 
         return $this;
@@ -275,6 +279,10 @@ class Pulsar
      */
     private function mutate(callable $callback): void
     {
+        if (! $this->enabled()) {
+            return;
+        }
+
         $store = $this->store();
 
         $write = function () use ($store, $callback): void {
@@ -300,6 +308,10 @@ class Pulsar
      */
     private function read(): ?array
     {
+        if (! $this->enabled()) {
+            return null;
+        }
+
         $data = $this->store()->get($this->key());
 
         if (! is_array($data)) {
@@ -340,6 +352,11 @@ class Pulsar
     private function filterNull(array $values): array
     {
         return array_filter($values, static fn (mixed $value): bool => $value !== null);
+    }
+
+    private function enabled(): bool
+    {
+        return (bool) $this->config->get('pulsar.enabled', true);
     }
 
     private function store(): CacheRepository

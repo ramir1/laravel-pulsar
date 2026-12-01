@@ -31,7 +31,7 @@ class LaravelPulsarServiceProvider extends ServiceProvider
 
     private function registerRoute(): void
     {
-        if (! config('pulsar.route.enabled', true) || $this->app->routesAreCached()) {
+        if (! config('pulsar.enabled', true) || ! config('pulsar.route.enabled', true) || $this->app->routesAreCached()) {
             return;
         }
 

@@ -5,6 +5,12 @@ declare(strict_types=1);
 return [
 
     /*
+    | Master switch. When false the endpoint is not registered (or answers 404 if routes
+    | were cached while enabled), writes are ignored and payload() returns the empty stub.
+    */
+    'enabled' => env('PULSAR_ENABLED', true),
+
+    /*
     | Bearer token Pulsar sends in the Authorization header.
     | If empty, the endpoint always answers 401.
     */

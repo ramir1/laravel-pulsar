@@ -32,6 +32,7 @@ Security notes:
 
 | Key | Default | Description |
 |---|---|---|
+| `enabled` | `env('PULSAR_ENABLED', true)` | master switch, see below |
 | `token` | `env('PULSAR_TOKEN')` | Bearer token sent by Pulsar |
 | `route.enabled` | `true` | register the endpoint |
 | `route.path` | `env('PULSAR_PATH', 'pulsar/v0.1/status')` | endpoint path |
@@ -40,6 +41,10 @@ Security notes:
 | `cache.key` | `pulsar:payload` | cache key |
 | `cache.ttl` | `null` | TTL in seconds, null = forever |
 | `title` | `env('PULSAR_TITLE', env('APP_NAME'))` | default `meta.title` |
+
+With `PULSAR_ENABLED=false` the endpoint is not registered (404), writes through the facade are ignored
+and `payload()` returns the "No data collected yet" stub. Block validation still runs, so invalid input
+throws in every environment.
 
 With several servers use a shared store (redis, database).
 
