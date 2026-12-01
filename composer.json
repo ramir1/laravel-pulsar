@@ -1,0 +1,56 @@
+{
+    "name": "ramir1/laravel-pulsar",
+    "description": "Status endpoint for Pulsar monitoring (contract v0.1): the app writes check results, the package serves them as JSON.",
+    "keywords": [
+        "laravel",
+        "pulsar",
+        "monitoring",
+        "status"
+    ],
+    "homepage": "https://github.com/ramir1/laravel-pulsar",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^13.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^2.0 || ^3.0",
+        "laravel/pint": "^1.0",
+        "orchestra/testbench": "^11.0",
+        "pestphp/pest": "^3.0 || ^4.0",
+        "pestphp/pest-plugin-laravel": "^3.0 || ^4.0"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "Ramir1\\LaravelPulsar\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ramir1\\LaravelPulsar\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Ramir1\\LaravelPulsar\\LaravelPulsarServiceProvider"
+            ],
+            "aliases": {
+                "Pulsar": "Ramir1\\LaravelPulsar\\Facades\\Pulsar"
+            }
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "pint": "pint",
+        "phpstan": "phpstan analyse --memory-limit=1G"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
+}
