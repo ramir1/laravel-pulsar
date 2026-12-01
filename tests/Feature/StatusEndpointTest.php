@@ -26,6 +26,14 @@ it('rejects every request when no token is configured', function () {
     $this->getJson(STATUS_URL, authHeaders(''))->assertStatus(401);
 });
 
+it('throttles token guessing', function () {
+    for ($i = 0; $i < 60; $i++) {
+        $this->getJson(STATUS_URL, authHeaders('wrong'))->assertStatus(401);
+    }
+
+    $this->getJson(STATUS_URL, authHeaders('wrong'))->assertStatus(429);
+});
+
 it('returns a warning payload when nothing is stored', function () {
     $this->getJson(STATUS_URL, authHeaders())
         ->assertOk()

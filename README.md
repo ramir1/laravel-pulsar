@@ -21,6 +21,13 @@ PULSAR_TOKEN=long-random-token
 
 Use the same token in the service profile in Pulsar. **If `PULSAR_TOKEN` is empty, the endpoint always returns 401.**
 
+Security notes:
+
+- Serve the endpoint over **HTTPS** only: the token is sent in the `Authorization` header and is readable over plain HTTP.
+- Use a long random token, e.g. `php -r "echo bin2hex(random_bytes(32));"`.
+- Requests are limited to 60 per minute per IP (`throttle:60,1`) to slow down token guessing.
+  Change the limit in `route.middleware`; if you replace the array, keep a throttle in it.
+
 ## Config (`config/pulsar.php`)
 
 | Key | Default | Description |
@@ -28,7 +35,7 @@ Use the same token in the service profile in Pulsar. **If `PULSAR_TOKEN` is empt
 | `token` | `env('PULSAR_TOKEN')` | Bearer token sent by Pulsar |
 | `route.enabled` | `true` | register the endpoint |
 | `route.path` | `env('PULSAR_PATH', 'pulsar/v0.1/status')` | endpoint path |
-| `route.middleware` | `[]` | extra middleware (token check is always added) |
+| `route.middleware` | `['throttle:60,1']` | extra middleware, run before the token check (which is always added) |
 | `cache.store` | `env('PULSAR_CACHE_STORE')` | cache store (null = default) |
 | `cache.key` | `pulsar:payload` | cache key |
 | `cache.ttl` | `null` | TTL in seconds, null = forever |

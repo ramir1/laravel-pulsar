@@ -12,11 +12,12 @@ return [
 
     /*
     | Status endpoint. The path is free-form; pulsar/v0.1/status is the recommendation.
+    | middleware runs before the token check; the default throttle limits token guessing.
     */
     'route' => [
         'enabled' => true,
         'path' => env('PULSAR_PATH', 'pulsar/v0.1/status'),
-        'middleware' => [],
+        'middleware' => ['throttle:60,1'],
     ],
 
     /*

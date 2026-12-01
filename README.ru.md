@@ -23,6 +23,13 @@ PULSAR_TOKEN=long-random-token
 
 Тот же токен укажите в профиле сервиса в админке Пульсара. **Если `PULSAR_TOKEN` пуст, эндпоинт всегда отвечает 401.**
 
+Безопасность:
+
+- Открывайте эндпоинт только по **HTTPS**: токен передаётся в заголовке `Authorization` и по HTTP виден в открытом виде.
+- Используйте длинный случайный токен, например `php -r "echo bin2hex(random_bytes(32));"`.
+- Запросы ограничены 60 в минуту с одного IP (`throttle:60,1`), чтобы затруднить подбор токена.
+  Лимит меняется в `route.middleware`; если заменяете массив, оставьте в нём throttle.
+
 ## Конфиг (`config/pulsar.php`)
 
 | Ключ | По умолчанию | Описание |
@@ -30,7 +37,7 @@ PULSAR_TOKEN=long-random-token
 | `token` | `env('PULSAR_TOKEN')` | Bearer-токен, который присылает Пульсар |
 | `route.enabled` | `true` | регистрировать эндпоинт |
 | `route.path` | `env('PULSAR_PATH', 'pulsar/v0.1/status')` | путь эндпоинта |
-| `route.middleware` | `[]` | дополнительные middleware (проверка токена добавляется всегда) |
+| `route.middleware` | `['throttle:60,1']` | дополнительные middleware, выполняются до проверки токена (она добавляется всегда) |
 | `cache.store` | `env('PULSAR_CACHE_STORE')` | cache store (null — store по умолчанию) |
 | `cache.key` | `pulsar:payload` | ключ кеша |
 | `cache.ttl` | `null` | время жизни в секундах, null — бессрочно |
