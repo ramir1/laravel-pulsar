@@ -28,6 +28,7 @@ Security notes:
 - Requests are limited to 60 per minute per IP (`throttle:60,1`) to slow down token guessing.
   Change the limit in `route.middleware`; if you replace the array, keep a throttle in it.
 
+
 ## Config (`config/pulsar.php`)
 
 | Key | Default | Description |
